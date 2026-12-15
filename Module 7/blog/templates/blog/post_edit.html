@@ -1,0 +1,1 @@
+{% extends 'blog/base.html' %}{% block content %}<h2>{{ heading }}</h2><p>Posts are saved as drafts until published.</p><form method="post" class="form">{% csrf_token %}{{ form.as_p }}<button type="submit">Save draft</button></form>{% endblock %}

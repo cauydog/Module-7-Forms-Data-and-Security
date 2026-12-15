@@ -1,0 +1,1 @@
+{% extends 'blog/base.html' %}{% block content %}<h2>Comment on {{ post.title }}</h2><p>Comments appear publicly after approval.</p><form method="post" class="form">{% csrf_token %}{{ form.as_p }}<button type="submit">Send comment</button></form>{% endblock %}

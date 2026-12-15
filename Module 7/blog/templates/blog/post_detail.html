@@ -1,0 +1,10 @@
+{% extends 'blog/base.html' %}{% block content %}
+<article class="post"><p class="date">{% if post.published_date %}Published {{ post.published_date|date:'F j, Y' }}{% else %}Draft{% endif %}</p><h2>{{ post.title }}</h2><div>{{ post.text|linebreaks }}</div></article>
+{% if user.is_authenticated %}<div class="actions"><a class="button" href="{% url 'post_edit' pk=post.pk %}">Edit</a>
+{% if not post.published_date %}<form method="post" action="{% url 'post_publish' pk=post.pk %}">{% csrf_token %}<button>Publish</button></form>{% endif %}
+<form method="post" action="{% url 'post_remove' pk=post.pk %}" onsubmit="return confirm('Delete this post?')">{% csrf_token %}<button class="danger">Delete post</button></form></div>{% endif %}
+<h3>Comments</h3>
+{% if post.published_date %}<p><a class="button" href="{% url 'add_comment_to_post' pk=post.pk %}">Add comment</a></p>{% endif %}
+{% for comment in comments %}<div class="comment"><strong>{{ comment.author }}</strong><span class="date"> · {{ comment.created_date|date:'M j, Y' }}</span><p>{{ comment.text|linebreaksbr }}</p>
+{% if user.is_authenticated %}<div class="actions">{% if not comment.approved_comment %}<form method="post" action="{% url 'comment_approve' pk=comment.pk %}">{% csrf_token %}<button>Approve</button></form>{% endif %}<form method="post" action="{% url 'comment_remove' pk=comment.pk %}">{% csrf_token %}<button class="danger">Remove</button></form></div>{% endif %}</div>
+{% empty %}<p>No visible comments yet.</p>{% endfor %}{% endblock %}
